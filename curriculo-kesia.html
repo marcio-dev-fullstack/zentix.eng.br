@@ -3,286 +3,514 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículo Técnico - Késia de Oliveira Quadros</title>
+    <title>Currículo Executivo - Késia de Oliveira Quadros</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans (Títulos) & Inter (Corpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#071c14',
+                            900: '#0d2e22',
+                            800: '#144231',
+                            700: '#1b5943',
+                        },
+                        sage: {
+                            50: '#f5f8f6',
+                            100: '#e6eee9',
+                            200: '#cde0d4',
+                            300: '#a6c7b4',
+                        },
+                        paper: '#fafaf8',
+                        ochre: {
+                            400: '#d9a05b',
+                            500: '#c2853c',
+                            600: '#a36b29',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        /* Fundo Matrix Verde com temática ambiental */
+        /* Fundo orgânico sofisticado com curvas topográficas sutis em SVG */
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #031107;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
+            background-color: #eef2ef;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(20, 66, 49, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(194, 133, 60, 0.07) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23144231' stroke-width='1' stroke-opacity='0.06'%3E%3Cpath d='M-50 100 C 100 50, 200 200, 350 150 C 500 100, 550 250, 650 200'/%3E%3Cpath d='M-50 140 C 110 90, 190 240, 340 190 C 490 140, 540 290, 650 240'/%3E%3Cpath d='M-50 180 C 120 130, 180 280, 330 230 C 480 180, 530 330, 650 280'/%3E%3Cpath d='M-50 380 C 80 430, 220 320, 380 390 C 520 450, 580 350, 650 380'/%3E%3Cpath d='M-50 420 C 90 470, 210 360, 370 430 C 510 490, 570 390, 650 420'/%3E%3Cpath d='M-50 460 C 100 510, 200 400, 360 470 C 500 530, 560 430, 650 460'/%3E%3Ccircle cx='480' cy='110' r='60'/%3E%3Ccircle cx='480' cy='110' r='90'/%3E%3Ccircle cx='480' cy='110' r='120'/%3E%3Ccircle cx='120' cy='520' r='50'/%3E%3Ccircle cx='120' cy='520' r='85'/%3E%3C/g%3E%3C/svg%3E");
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
         }
-        #matrix-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
+
+        /* Textura sutil de curvas topográficas no cabeçalho */
+        .header-topo {
+            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='0.05'%3E%3Cpath d='M-20 80 Q 100 20, 220 90 T 440 70'/%3E%3Cpath d='M-20 110 Q 110 50, 230 120 T 440 100'/%3E%3Cpath d='M-20 140 Q 120 80, 240 150 T 440 130'/%3E%3Cpath d='M-20 260 Q 140 320, 260 250 T 440 280'/%3E%3Cpath d='M-20 290 Q 150 350, 270 280 T 440 310'/%3E%3C/g%3E%3C/svg%3E");
         }
-        .page-container {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-        }
+
+        /* Configurações impecáveis para impressão em folha A4 */
         @media print {
+            @page {
+                size: A4;
+                margin: 8mm;
+            }
             body {
-                background-color: #ffffff;
+                background: #ffffff !important;
+                background-image: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
             }
-            #matrix-canvas {
-                display: none;
+            .no-print {
+                display: none !important;
             }
-            .page-container {
+            .resume-sheet {
                 box-shadow: none !important;
-                background-color: #ffffff !important;
+                border: none !important;
+                border-radius: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+            .header-print {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                padding: 1.75rem 2rem !important;
+            }
+            .sidebar-print {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                padding: 1.5rem !important;
+            }
+            .main-print {
+                padding: 1.5rem 2rem !important;
+            }
+            .badge-print {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
         }
     </style>
 </head>
-<body class="py-8 px-4 sm:px-6 lg:px-8">
+<body class="py-6 sm:py-10 px-4 sm:px-6 lg:px-8 min-h-screen flex flex-col justify-between">
 
-    <!-- Canvas do Efeito Matrix Verde Ambiental -->
-    <canvas id="matrix-canvas"></canvas>
+    <!-- Botão Flutuante Discreto para Imprimir / Salvar PDF -->
+    <div class="fixed bottom-6 right-6 z-50 no-print">
+        <button onclick="window.print()" 
+                title="Imprimir ou Salvar como PDF"
+                class="group flex items-center gap-2.5 bg-forest-900 hover:bg-forest-800 text-white font-display font-medium text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg shadow-forest-950/25 border border-emerald-700/40 transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-ochre-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Imprimir / Salvar PDF</span>
+        </button>
+    </div>
 
-    <div class="max-w-4xl mx-auto shadow-2xl rounded-2xl overflow-hidden border border-emerald-800/30 page-container relative z-10">              
+    <!-- Folha Editorial do Currículo -->
+    <article class="max-w-4xl w-full mx-auto bg-paper shadow-[0_20px_50px_rgba(7,28,20,0.12)] rounded-2xl overflow-hidden border border-sage-200/80 resume-sheet">
 
-        <!-- Header / Hero Section -->
-        <header class="bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-950 text-white p-8 sm:p-10 border-b border-emerald-700/40">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                <div>
-                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2 text-white">
+        <!-- Cabeçalho Executivo -->
+        <header class="bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 text-white p-8 sm:p-10 relative overflow-hidden header-topo header-print">
+            <!-- Detalhe de linha dourada/âmbar superior -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 via-ochre-400 to-emerald-600"></div>
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium tracking-wider uppercase text-emerald-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-ochre-400"></span>
+                        Currículo Técnico &amp; Acadêmico
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
                         Késia de Oliveira Quadros
                     </h1>
-                    <p class="text-emerald-300 text-sm mt-1 font-light">
-                        Gestora Ambiental | Geográfa | Engenheira Ambiental e Sanitarista
+                    <p class="font-display text-emerald-200/95 text-sm sm:text-base font-medium tracking-wide flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span>Gestora Ambiental</span>
+                        <span class="text-ochre-400">•</span>
+                        <span>Geógrafa</span>
+                        <span class="text-ochre-400">•</span>
+                        <span>Engenheira Ambiental e Sanitarista</span>
                     </p>
                 </div>
-                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 text-xs space-y-1.5 text-emerald-100">
-                    <p class="flex items-center gap-2">
-                        <span class="font-semibold text-emerald-400">📍</span> Cuiabá - MT
-                    </p>
-                    <p class="flex items-center gap-2">
-                        <span class="font-semibold text-emerald-400">📞</span> (65) 99231-2739
-                    </p>
-                    <p class="flex items-center gap-2">
-                        <span class="font-semibold text-emerald-400">✉️</span> kesiaquadros2017@gmail.com
-                    </p>
+
+                <!-- Card de Contatos -->
+                <div class="w-full md:w-auto bg-forest-950/60 backdrop-blur-sm px-5 py-4 rounded-xl border border-white/10 text-xs space-y-2.5 text-emerald-50 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-lg bg-emerald-800/50 border border-emerald-600/30 flex items-center justify-center text-ochre-400 shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <span class="font-medium tracking-wide">Cuiabá - MT</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-lg bg-emerald-800/50 border border-emerald-600/30 flex items-center justify-center text-ochre-400 shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <span class="font-medium tracking-wide">(65) 99231-2739</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-lg bg-emerald-800/50 border border-emerald-600/30 flex items-center justify-center text-ochre-400 shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                        </div>
+                        <span class="font-medium break-all">kesiaquadros2017@gmail.com</span>
+                    </div>
                 </div>
             </div>
         </header>
 
-        <!-- Main Grid Layout -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
-            
-            <!-- Sidebar (Left Column - 4 Cols) -->
-            <aside class="lg:col-span-4 bg-emerald-50/70 p-6 sm:p-8 border-r border-emerald-200 space-y-6">
-                
-                <!-- Competências -->
-                <div>
-                    <h2 class="text-xs uppercase font-bold tracking-wider text-emerald-900 mb-3 border-b border-emerald-300 pb-1.5">
+        <!-- Corpo Principal em Grid Assimétrico -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+
+            <!-- Coluna Lateral Esquerda: Competências (4 colunas) -->
+            <aside class="lg:col-span-4 bg-sage-50/90 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-sage-200/80 sidebar-print">
+                <div class="flex items-center gap-2.5 mb-5 pb-2.5 border-b border-sage-200">
+                    <div class="w-7 h-7 rounded-lg bg-forest-900 text-ochre-400 flex items-center justify-center shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-xs uppercase font-bold tracking-widest text-forest-950">
                         Competências
                     </h2>
-                    
-                    <div class="space-y-4">
-                        <!-- Educação & EAD -->
-                        <div>
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block mb-1.5">Educação & EAD</span>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Mediação (AVA)</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Planejamento Pedagógico</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Metodologias Ativas</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Avaliação Formativa</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Tutoria Ativa</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Design Instrucional Básico</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Suporte Síncrono e Assíncrono</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Retenção e Engajamento Escolar</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Educação Ambiental Transversal</span>
-                            </div>
-                        </div>
+                </div>
 
-                        <!-- Engenharia e Gestão Ambiental -->
-                        <div>
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block mb-1.5">Gestão & Ambiental</span>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Legislação Ambiental</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Gestão de Projetos</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Geoprocessamento e Análise Espacial</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Licenciamento Ambiental</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Gestão e Manejo de Resíduos</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Avaliação de Impacto Ambiental (AIA)</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Educação Ambiental Corporativa</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Controle de Qualidade Operacional</span>
-                            </div>
+                <div class="space-y-6">
+                    <!-- Grupo 1: Educação & EAD -->
+                    <div>
+                        <div class="flex items-center gap-1.5 mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-ochre-500"></span>
+                            <h3 class="font-display text-[11px] font-bold text-forest-900 uppercase tracking-wider">
+                                Educação &amp; EAD
+                            </h3>
                         </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Mediação (AVA)</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Planejamento Pedagógico</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Metodologias Ativas</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Avaliação Formativa</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Tutoria Ativa</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Design Instrucional Básico</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Suporte Síncrono e Assíncrono</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Retenção e Engajamento Escolar</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Educação Ambiental Transversal</span>
+                        </div>
+                    </div>
 
-                        <!-- Administrativas & Comportamentais -->
-                        <div>
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block mb-1.5">Administrativas & Gerais</span>
-                            <div class="flex flex-wrap gap-1.5">
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Gestão Documental</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Pacote Office</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Organização e Planejamento</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Comunicação Empática</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Elaboração de Relatórios Técnicos</span>
-                                <span class="bg-white text-emerald-900 border border-emerald-300 text-xs px-2.5 py-1 rounded-md font-medium shadow-sm">Visão Sistêmica e Multidisciplinar</span>
-                            </div>
+                    <!-- Grupo 2: Gestão & Ambiental -->
+                    <div>
+                        <div class="flex items-center gap-1.5 mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                            <h3 class="font-display text-[11px] font-bold text-forest-900 uppercase tracking-wider">
+                                Gestão &amp; Ambiental
+                            </h3>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Legislação Ambiental</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Gestão de Projetos</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Geoprocessamento e Análise Espacial</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Licenciamento Ambiental</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Gestão e Manejo de Resíduos</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Avaliação de Impacto Ambiental (AIA)</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Educação Ambiental Corporativa</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Controle de Qualidade Operacional</span>
+                        </div>
+                    </div>
+
+                    <!-- Grupo 3: Administrativas & Gerais -->
+                    <div>
+                        <div class="flex items-center gap-1.5 mb-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-forest-700"></span>
+                            <h3 class="font-display text-[11px] font-bold text-forest-900 uppercase tracking-wider">
+                                Administrativas &amp; Gerais
+                            </h3>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Gestão Documental</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Pacote Office</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Organização e Planejamento</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Comunicação Empática</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Elaboração de Relatórios Técnicos</span>
+                            <span class="bg-white text-forest-900 border border-sage-200 text-[11.5px] px-2.5 py-1 rounded-md font-medium shadow-[0_1px_2px_rgba(0,0,0,0.03)]">Visão Sistêmica e Multidisciplinar</span>
                         </div>
                     </div>
                 </div>
-
             </aside>
 
-            <!-- Main Content Area (Right Column - 8 Cols) -->
-            <main class="lg:col-span-8 p-6 sm:p-8 space-y-8 bg-white/95">
-                
-                <!-- Perfil Profissional -->
-                <section>
-                    <h2 class="text-sm uppercase font-bold tracking-wider text-emerald-950 mb-3 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                        Perfil Profissional
-                    </h2>
-                    <p class="text-slate-700 text-sm leading-relaxed text-justify bg-emerald-50/60 p-4 rounded-xl border border-emerald-200">
-                        Profissional graduada em Tecnologia em Gestão Ambiental e Licenciatura em Geografia, com sólida experiência nas áreas acadêmica, administrativa e ambiental. Detentora de excelente facilidade de aprendizagem, organização exemplar, responsabilidade e postura colaborativa. Atuante no ensino a distância (EAD) com foco na mediação pedagógica e engajamento estudantil, bem como na gestão de processos administrativos e conformidade socioambiental em projetos de engenharia.
-                    </p>
-                </section>
+            <!-- Coluna Principal Direita: Perfil, Experiência e Formação (8 colunas) -->
+            <main class="lg:col-span-8 p-6 sm:p-9 space-y-8 bg-paper main-print">
 
-                <!-- Experiência Profissional -->
+                <!-- Seção 1: Perfil Profissional -->
                 <section>
-                    <h2 class="text-sm uppercase font-bold tracking-wider text-emerald-950 mb-4 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                        Experiência Profissional
-                    </h2>
-                    
-                    <div class="space-y-6">
-                        
-                        <!-- Job 1 -->
-                        <div class="relative pl-4 border-l-2 border-emerald-600">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
-                                <h3 class="font-bold text-slate-900 text-base">UniFATIX Centro Universitário</h3>
-                                <span class="text-xs font-semibold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full w-fit mt-1 sm:mt-0">2026 – atual</span>
-                            </div>
-                            <p class="text-xs font-semibold text-emerald-700 mb-2">Professora EAD</p>
-                            <p class="text-xs text-slate-600 leading-relaxed mb-2">
-                                Atuação pedagógica e virtual focada no engajamento dos estudantes e na mediação de conteúdos educacionais:
-                            </p>
-                            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
-                                <li>Tutoria ativa e mediação de aprendizagem no Ambiente Virtual de Aprendizagem (AVA);</li>
-                                <li>Facilitação de debates e estímulo à participação crítica em fóruns temáticos;</li>
-                                <li>Emissão de feedback qualificado e avaliação personalizada de atividades;</li>
-                                <li>Suporte síncrono e assíncrono aos alunos para esclarecimento de dúvidas conceituais;</li>
-                                <li>Acompanhamento do progresso discente e suporte estratégico para retenção.</li>
-                            </ul>
+                    <div class="flex items-center gap-2.5 mb-3.5">
+                        <div class="w-7 h-7 rounded-lg bg-sage-100 border border-sage-200 text-forest-800 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
                         </div>
+                        <h2 class="font-display text-xs uppercase font-bold tracking-widest text-forest-950">
+                            Perfil Profissional
+                        </h2>
+                        <div class="flex-1 h-px bg-sage-200/80 ml-2"></div>
+                    </div>
 
-                        <!-- Job 2 -->
-                        <div class="relative pl-4 border-l-2 border-emerald-600">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-1">
-                                <h3 class="font-bold text-slate-900 text-base">ZENTIX Engenharia &amp; Tecnologia</h3>
-                                <span class="text-xs font-semibold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full w-fit mt-1 sm:mt-0">2022 – atual</span>
-                            </div>
-                            <p class="text-xs font-semibold text-emerald-700 mb-2">Gestora Administrativa e Ambiental</p>
-                            <p class="text-xs text-slate-600 leading-relaxed mb-2">
-                                Atuação estratégica em processos administrativos e de engenharia, garantindo excelência operacional e conformidade socioambiental:
-                            </p>
-                            <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
-                                <li>Gestão completa de processos administrativos e controle documental técnico;</li>
-                                <li>Elaboração, revisão e acompanhamento de relatórios gerenciais e operacionais;</li>
-                                <li>Suporte administrativo ao público e interlocução com equipes técnicas;</li>
-                                <li>Apoio direto a projetos ambientais e de engenharia civil/geotécnica;</li>
-                                <li>Organização e manutenção de arquivos físicos e digitais seguros.</li>
-                            </ul>
-                        </div>
-                        
+                    <div class="relative bg-white p-5 rounded-xl border border-sage-200/90 shadow-[0_2px_10px_rgba(13,46,34,0.03)]">
+                        <div class="absolute left-0 top-4 bottom-4 w-1 bg-ochre-400 rounded-r-full"></div>
+                        <p class="text-slate-700 text-[13.5px] leading-relaxed text-justify pl-2">
+                            Profissional graduada em Tecnologia em Gestão Ambiental e Licenciatura em Geografia, com sólida experiência nas áreas acadêmica, administrativa e ambiental. Detentora de excelente facilidade de aprendizagem, organização exemplar, responsabilidade e postura colaborativa. Atuante no ensino a distância (EAD) com foco na mediação pedagógica e engajamento estudantil, bem como na gestão de processos administrativos e conformidade socioambiental em projetos de engenharia.
+                        </p>
                     </div>
                 </section>
 
-                <!-- Formação Acadêmica -->
+                <!-- Seção 2: Experiência Profissional (Timeline Refinada) -->
                 <section>
-                    <h2 class="text-sm uppercase font-bold tracking-wider text-emerald-950 mb-4 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                        Formação Acadêmica
-                    </h2>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200">
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Licenciatura</span>
-                            <h3 class="font-bold text-slate-900 text-sm mt-0.5">Geografia</h3>
-                            <p class="text-xs text-slate-600 mt-1">Centro Universitário Cidade Verde (UniCV)</p>
-                            <p class="text-xs text-emerald-800 font-medium mt-2">Conclusão: 12/2025</p>
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-7 h-7 rounded-lg bg-sage-100 border border-sage-200 text-forest-800 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                        <h2 class="font-display text-xs uppercase font-bold tracking-widest text-forest-950">
+                            Experiência Profissional
+                        </h2>
+                        <div class="flex-1 h-px bg-sage-200/80 ml-2"></div>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-sage-200 space-y-7 ml-2.5">
+
+                        <!-- Experiência 1 -->
+                        <div class="relative">
+                            <!-- Marcador da Timeline -->
+                            <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-forest-900 ring-4 ring-paper border-2 border-ochre-400"></span>
+                            
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                                <h3 class="font-display font-bold text-forest-950 text-base">
+                                    UniFATIX Centro Universitário
+                                </h3>
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-forest-900 text-emerald-50 px-3 py-0.5 rounded-full w-fit badge-print">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-ochre-400"></span>
+                                    2026 – atual
+                                </span>
+                            </div>
+                            
+                            <p class="font-display text-xs font-semibold text-ochre-600 uppercase tracking-wide mb-2.5">
+                                Professora EAD
+                            </p>
+                            
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3 font-medium">
+                                Atuação pedagógica e virtual focada no engajamento dos estudantes e na mediação de conteúdos educacionais:
+                            </p>
+                            
+                            <ul class="text-xs text-slate-600 space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Tutoria ativa e mediação de aprendizagem no Ambiente Virtual de Aprendizagem (AVA);</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Facilitação de debates e estímulo à participação crítica em fóruns temáticos;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Emissão de feedback qualificado e avaliação personalizada de atividades;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Suporte síncrono e assíncrono aos alunos para esclarecimento de dúvidas conceituais;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Acompanhamento do progresso discente e suporte estratégico para retenção.</span>
+                                </li>
+                            </ul>
                         </div>
 
-                        <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200">
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Tecnólogo</span>
-                            <h3 class="font-bold text-slate-900 text-sm mt-0.5">Gestão Ambiental</h3>
-                            <p class="text-xs text-slate-600 mt-1">Instituto Federal do Pará (IFPA)</p>
-                            <p class="text-xs text-emerald-800 font-medium mt-2">Conclusão: 06/2024</p>
+                        <!-- Experiência 2 -->
+                        <div class="relative">
+                            <!-- Marcador da Timeline -->
+                            <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-forest-900 ring-4 ring-paper border-2 border-emerald-400"></span>
+                            
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                                <h3 class="font-display font-bold text-forest-950 text-base">
+                                    ZENTIX Engenharia &amp; Tecnologia
+                                </h3>
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-forest-900 text-emerald-50 px-3 py-0.5 rounded-full w-fit badge-print">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                    2022 – atual
+                                </span>
+                            </div>
+                            
+                            <p class="font-display text-xs font-semibold text-ochre-600 uppercase tracking-wide mb-2.5">
+                                Gestora Administrativa e Ambiental
+                            </p>
+                            
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3 font-medium">
+                                Atuação estratégica em processos administrativos e de engenharia, garantindo excelência operacional e conformidade socioambiental:
+                            </p>
+                            
+                            <ul class="text-xs text-slate-600 space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Gestão completa de processos administrativos e controle documental técnico;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Elaboração, revisão e acompanhamento de relatórios gerenciais e operacionais;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Suporte administrativo ao público e interlocução com equipes técnicas;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Apoio direto a projetos ambientais e de engenharia civil/geotécnica;</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-emerald-700 font-bold mt-0.5">›</span>
+                                    <span>Organização e manutenção de arquivos físicos e digitais seguros.</span>
+                                </li>
+                            </ul>
                         </div>
 
-                        <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200">
-                            <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Bacharelado</span>
-                            <h3 class="font-bold text-slate-900 text-sm mt-0.5">Engenharia Ambiental e Sanitarista</h3>
-                            <p class="text-xs text-slate-600 mt-1">Faculdade Unifatecie</p>
-                            <p class="text-xs text-emerald-800 font-medium mt-2">Conclusão: 06/2028</p>
+                    </div>
+                </section>
+
+                <!-- Seção 3: Formação Acadêmica -->
+                <section>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-7 h-7 rounded-lg bg-sage-100 border border-sage-200 text-forest-800 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
                         </div>
-                        
+                        <h2 class="font-display text-xs uppercase font-bold tracking-widest text-forest-950">
+                            Formação Acadêmica
+                        </h2>
+                        <div class="flex-1 h-px bg-sage-200/80 ml-2"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Card 1: Licenciatura em Geografia -->
+                        <div class="bg-white p-4 rounded-xl border border-sage-200 shadow-[0_2px_8px_rgba(13,46,34,0.03)] flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-bold text-forest-800 uppercase tracking-wider bg-sage-100 px-2 py-0.5 rounded">
+                                        Licenciatura
+                                    </span>
+                                </div>
+                                <h3 class="font-display font-bold text-forest-950 text-sm mt-1">
+                                    Geografia
+                                </h3>
+                                <p class="text-xs text-slate-600 mt-1">
+                                    Centro Universitário Cidade Verde (UniCV)
+                                </p>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-sage-100 flex items-center gap-1.5 text-xs text-forest-800 font-medium">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                                <span>Conclusão: 12/2025</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Tecnólogo em Gestão Ambiental -->
+                        <div class="bg-white p-4 rounded-xl border border-sage-200 shadow-[0_2px_8px_rgba(13,46,34,0.03)] flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-bold text-forest-800 uppercase tracking-wider bg-sage-100 px-2 py-0.5 rounded">
+                                        Tecnólogo
+                                    </span>
+                                </div>
+                                <h3 class="font-display font-bold text-forest-950 text-sm mt-1">
+                                    Gestão Ambiental
+                                </h3>
+                                <p class="text-xs text-slate-600 mt-1">
+                                    Instituto Federal do Pará (IFPA)
+                                </p>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-sage-100 flex items-center gap-1.5 text-xs text-forest-800 font-medium">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                                <span>Conclusão: 06/2024</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Bacharelado em Engenharia Ambiental e Sanitarista (Destaque Em Andamento) -->
+                        <div class="sm:col-span-2 bg-gradient-to-r from-sage-50 to-white p-4 rounded-xl border border-ochre-400/50 shadow-[0_2px_10px_rgba(194,133,60,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative overflow-hidden">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-ochre-500"></div>
+                            <div class="pl-1.5">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-[10px] font-bold text-forest-900 uppercase tracking-wider bg-sage-200/70 px-2 py-0.5 rounded">
+                                        Bacharelado
+                                    </span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold text-ochre-600 uppercase tracking-wider bg-amber-50 border border-ochre-400/40 px-2 py-0.5 rounded-full">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-ochre-500"></span>
+                                        Em andamento
+                                    </span>
+                                </div>
+                                <h3 class="font-display font-bold text-forest-950 text-sm mt-1">
+                                    Engenharia Ambiental e Sanitarista
+                                </h3>
+                                <p class="text-xs text-slate-600 mt-0.5">
+                                    Faculdade Unifatecie
+                                </p>
+                            </div>
+                            <div class="pl-1.5 sm:pl-0 sm:text-right shrink-0">
+                                <span class="inline-flex items-center gap-1.5 text-xs text-forest-900 font-semibold bg-white px-3 py-1.5 rounded-lg border border-sage-200">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-ochre-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    <span>Conclusão: 06/2028</span>
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
             </main>
-
         </div>
 
-        <!-- Footer -->
-        <footer class="bg-slate-950 text-emerald-400 px-8 py-4 text-xs text-center border-t border-emerald-900">
-            <p class="font-medium">Cuiabá-MT, 2027</p>
+        <!-- Rodapé Minimalista -->
+        <footer class="bg-forest-950 text-emerald-200/80 px-8 py-3.5 text-xs border-t border-forest-800 flex items-center justify-between header-print">
+            <span class="tracking-wider uppercase text-[10px] text-emerald-400/70 font-display font-semibold">
+                Sustentabilidade • Geografia • Educação
+            </span>
+            <p class="font-display font-medium text-emerald-100">
+                Cuiabá-MT, 2027
+            </p>
         </footer>
 
-    </div>
+    </article>
 
-    <!-- Script JavaScript para o efeito Matrix Verde com Símbolos Ambientais -->
-    <script>
-        const canvas = document.getElementById('matrix-canvas');
-        const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        // Caracteres estilo Matrix misturados com símbolos de ecologia e floresta
-        const chars = '01🌲🌿🌱🍃🌳♻️🌍💧☀️🌱🍃';
-        const fontSize = 16;
-        let columns = Math.floor(canvas.width / fontSize);
-        let drops = [];
-
-        for (let i = 0; i < columns; i++) {
-            drops[i] = 1;
-        }
-
-        function drawMatrix() {
-            ctx.fillStyle = 'rgba(3, 17, 7, 0.08)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = '#00FF66'; // Verde Matrix brilhante
-            ctx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = chars.charAt(Math.floor(Math.random() * chars.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-
-        setInterval(drawMatrix, 35);
-    </script>
 </body>
 </html>
